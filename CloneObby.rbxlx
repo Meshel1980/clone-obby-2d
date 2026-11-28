@@ -93,20 +93,6 @@ if storeOk then
     store = storeResult
 end
 
-local courseFolder = Instance.new('Folder')
-courseFolder.Name = 'Course'
-courseFolder.Parent = workspace
-
-for index, platform in ipairs(Config.Platforms) do
-    local part = Instance.new('Part')
-    part.Name = 'Platform' .. index
-    part.Anchored = true
-    part.Size = Vector3.new(platform.w, Config.PlatformThickness, Config.PlatformDepth)
-    part.Position = Vector3.new(platform.x, platform.y, 0)
-    part.Color = Color3.fromRGB(90, 160, 90)
-    part.Parent = courseFolder
-end
-
 local states = {}
 
 local function samplePosition(frames, elapsed)
@@ -575,5 +561,85 @@ end)
 </Item>
 <Item class='Workspace' referent='RBX8'>
 <Properties><string name='Name'>Workspace</string></Properties>
+<Item class='Part' referent='RBX9'>
+<Properties>
+<string name='Name'>Platform1</string>
+<bool name='Anchored'>true</bool>
+<Vector3 name='size'><X>20</X><Y>2</Y><Z>10</Z></Vector3>
+<CoordinateFrame name='CFrame'><X>0</X><Y>0</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+</Properties>
+</Item>
+<Item class='Part' referent='RBX10'>
+<Properties>
+<string name='Name'>Platform2</string>
+<bool name='Anchored'>true</bool>
+<Vector3 name='size'><X>6</X><Y>2</Y><Z>10</Z></Vector3>
+<CoordinateFrame name='CFrame'><X>16</X><Y>3</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+</Properties>
+</Item>
+<Item class='Part' referent='RBX11'>
+<Properties>
+<string name='Name'>Platform3</string>
+<bool name='Anchored'>true</bool>
+<Vector3 name='size'><X>5</X><Y>2</Y><Z>10</Z></Vector3>
+<CoordinateFrame name='CFrame'><X>26</X><Y>6</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+</Properties>
+</Item>
+<Item class='Part' referent='RBX12'>
+<Properties>
+<string name='Name'>Platform4</string>
+<bool name='Anchored'>true</bool>
+<Vector3 name='size'><X>4</X><Y>2</Y><Z>10</Z></Vector3>
+<CoordinateFrame name='CFrame'><X>36</X><Y>8</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+</Properties>
+</Item>
+<Item class='Part' referent='RBX13'>
+<Properties>
+<string name='Name'>Platform5</string>
+<bool name='Anchored'>true</bool>
+<Vector3 name='size'><X>5</X><Y>2</Y><Z>10</Z></Vector3>
+<CoordinateFrame name='CFrame'><X>45</X><Y>6</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+</Properties>
+</Item>
+<Item class='Part' referent='RBX14'>
+<Properties>
+<string name='Name'>Platform6</string>
+<bool name='Anchored'>true</bool>
+<Vector3 name='size'><X>4</X><Y>2</Y><Z>10</Z></Vector3>
+<CoordinateFrame name='CFrame'><X>55</X><Y>9</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+</Properties>
+</Item>
+<Item class='Part' referent='RBX15'>
+<Properties>
+<string name='Name'>Platform7</string>
+<bool name='Anchored'>true</bool>
+<Vector3 name='size'><X>4</X><Y>2</Y><Z>10</Z></Vector3>
+<CoordinateFrame name='CFrame'><X>65</X><Y>12</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+</Properties>
+</Item>
+<Item class='Part' referent='RBX16'>
+<Properties>
+<string name='Name'>Platform8</string>
+<bool name='Anchored'>true</bool>
+<Vector3 name='size'><X>6</X><Y>2</Y><Z>10</Z></Vector3>
+<CoordinateFrame name='CFrame'><X>74</X><Y>10</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+</Properties>
+</Item>
+<Item class='Part' referent='RBX17'>
+<Properties>
+<string name='Name'>Platform9</string>
+<bool name='Anchored'>true</bool>
+<Vector3 name='size'><X>4</X><Y>2</Y><Z>10</Z></Vector3>
+<CoordinateFrame name='CFrame'><X>85</X><Y>13</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+</Properties>
+</Item>
+<Item class='Part' referent='RBX18'>
+<Properties>
+<string name='Name'>Platform10</string>
+<bool name='Anchored'>true</bool>
+<Vector3 name='size'><X>8</X><Y>2</Y><Z>10</Z></Vector3>
+<CoordinateFrame name='CFrame'><X>95</X><Y>15</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+</Properties>
+</Item>
 </Item>
 </roblox>

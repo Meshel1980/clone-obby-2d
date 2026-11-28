@@ -31,20 +31,6 @@ if storeOk then
     store = storeResult
 end
 
-local courseFolder = Instance.new('Folder')
-courseFolder.Name = 'Course'
-courseFolder.Parent = workspace
-
-for index, platform in ipairs(Config.Platforms) do
-    local part = Instance.new('Part')
-    part.Name = 'Platform' .. index
-    part.Anchored = true
-    part.Size = Vector3.new(platform.w, Config.PlatformThickness, Config.PlatformDepth)
-    part.Position = Vector3.new(platform.x, platform.y, 0)
-    part.Color = Color3.fromRGB(90, 160, 90)
-    part.Parent = courseFolder
-end
-
 local states = {}
 
 local function samplePosition(frames, elapsed)
