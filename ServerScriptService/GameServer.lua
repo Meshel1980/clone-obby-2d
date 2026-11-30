@@ -5,6 +5,29 @@ local RunService = game:GetService('RunService')
 
 local Config = require(ReplicatedStorage:WaitForChild('Config'))
 
+-- Build the course from Config so the game does not depend on imported Workspace parts.
+local platformFolder = workspace:FindFirstChild('GeneratedPlatforms')
+if not platformFolder then
+    platformFolder = Instance.new('Folder')
+    platformFolder.Name = 'GeneratedPlatforms'
+    platformFolder.Parent = workspace
+end
+
+for index, platformData in ipairs(Config.Platforms) do
+    local platformName = 'Platform' .. index
+    local part = workspace:FindFirstChild(platformName) or platformFolder:FindFirstChild(platformName)
+
+    if not part or not part:IsA('BasePart') then
+        part = Instance.new('Part')
+    end
+
+    part.Name = platformName
+    part.Anchored = true
+    part.Size = Vector3.new(platformData.w, Config.PlatformThickness, Config.PlatformDepth)
+    part.Position = Vector3.new(platformData.x, platformData.y, 0)
+    part.Parent = platformFolder
+end
+
 Players.CharacterAutoLoads = false
 
 local remotes = Instance.new('Folder')
