@@ -1,58 +1,20 @@
 local Players = game:GetService('Players')
-local DataStoreService = game:GetService('DataStoreService')
 local ReplicatedStorage = game:GetService('ReplicatedStorage')
 local RunService = game:GetService('RunService')
+local ServerStorage = game:GetService('ServerStorage')
 
 local Config = require(ReplicatedStorage:WaitForChild('Config'))
+local remotes = ReplicatedStorage:WaitForChild('Remotes')
+local positionEvent = remotes:WaitForChild('Position')
+local buyEvent = remotes:WaitForChild('BuyClone')
+local resetEvent = remotes:WaitForChild('Reset')
 
--- Build the course from Config so the game does not depend on imported Workspace parts.
-local platformFolder = workspace:FindFirstChild('GeneratedPlatforms')
-if not platformFolder then
-    platformFolder = Instance.new('Folder')
-    platformFolder.Name = 'GeneratedPlatforms'
-    platformFolder.Parent = workspace
-end
-
-for index, platformData in ipairs(Config.Platforms) do
-    local platformName = 'Platform' .. index
-    local part = workspace:FindFirstChild(platformName) or platformFolder:FindFirstChild(platformName)
-
-    if not part or not part:IsA('BasePart') then
-        part = Instance.new('Part')
-    end
-
-    part.Name = platformName
-    part.Anchored = true
-    part.Size = Vector3.new(platformData.w, Config.PlatformThickness, Config.PlatformDepth)
-    part.Position = Vector3.new(platformData.x, platformData.y, 0)
-    part.Parent = platformFolder
-end
+local templates = ServerStorage:WaitForChild('Templates')
+local avatarTemplate = templates:WaitForChild('AvatarTemplate')
+local cloneTemplate = templates:WaitForChild('CloneTemplate')
+local clonesFolder = workspace:WaitForChild('Clones')
 
 Players.CharacterAutoLoads = false
-
-local remotes = Instance.new('Folder')
-remotes.Name = 'Remotes'
-remotes.Parent = ReplicatedStorage
-
-local positionEvent = Instance.new('UnreliableRemoteEvent')
-positionEvent.Name = 'Position'
-positionEvent.Parent = remotes
-
-local buyEvent = Instance.new('RemoteEvent')
-buyEvent.Name = 'BuyClone'
-buyEvent.Parent = remotes
-
-local resetEvent = Instance.new('RemoteEvent')
-resetEvent.Name = 'Reset'
-resetEvent.Parent = remotes
-
-local store = nil
-local storeOk, storeResult = pcall(function()
-    return DataStoreService:GetDataStore(Config.SaveKey)
-end)
-if storeOk then
-    store = storeResult
-end
 
 local states = {}
 
@@ -79,30 +41,30 @@ local function samplePosition(frames, elapsed)
     return a.p:Lerp(b.p, alpha)
 end
 
+local function clearClones(state)
+    for _, part in ipairs(state.clones) do
+        part:Destroy()
+    end
+    state.clones = {}
+end
+
 local function rebuildClones(player)
     local state = states[player]
     local leaderstats = player:FindFirstChild('leaderstats')
     if not state or not leaderstats then
         return
     end
-    state.folder:ClearAllChildren()
-    state.clones = {}
+    clearClones(state)
     local count = leaderstats.Clones.Value
     if not state.ghost or count < 1 then
         return
     end
     state.interval = state.ghost.duration / count
     for index = 1, count do
-        local part = Instance.new('Part')
-        part.Name = 'Clone' .. index
-        part.Size = Config.AvatarSize
-        part.Color = Config.CloneColor
-        part.Transparency = 0.5
-        part.Anchored = true
-        part.CanCollide = false
-        part.CastShadow = false
+        local part = cloneTemplate:Clone()
+        part.Name = 'Clone_' .. player.UserId .. '_' .. index
         part.Position = Vector3.new(Config.SpawnX, Config.SpawnY, 0)
-        part.Parent = state.folder
+        part.Parent = clonesFolder
         table.insert(state.clones, part)
     end
 end
@@ -187,64 +149,6 @@ RunService.Heartbeat:Connect(function()
     end
 end)
 
-local function savePlayer(player)
-    local state = states[player]
-    local leaderstats = player:FindFirstChild('leaderstats')
-    if not state or not leaderstats or not store or not state.loaded then
-        return
-    end
-    local flat = {}
-    if state.ghost then
-        for _, frame in ipairs(state.ghost.frames) do
-            table.insert(flat, math.floor(frame.t * 1000 + 0.5) / 1000)
-            table.insert(flat, math.floor(frame.p.X * 100 + 0.5) / 100)
-            table.insert(flat, math.floor(frame.p.Y * 100 + 0.5) / 100)
-        end
-    end
-    local data = {
-        version = Config.SaveVersion,
-        coins = leaderstats.Coins.Value,
-        clones = leaderstats.Clones.Value,
-        best = leaderstats.Best.Value,
-        ghost = flat,
-    }
-    pcall(function()
-        store:SetAsync(tostring(player.UserId), data)
-    end)
-end
-
-local function loadPlayer(player, state)
-    local leaderstats = player:FindFirstChild('leaderstats')
-    if not leaderstats then
-        return
-    end
-    if not store then
-        state.loaded = true
-        return
-    end
-    local ok, data = pcall(function()
-        return store:GetAsync(tostring(player.UserId))
-    end)
-    if not ok then
-        return
-    end
-    state.loaded = true
-    if type(data) == 'table' then
-        leaderstats.Coins.Value = tonumber(data.coins) or 0
-        leaderstats.Clones.Value = tonumber(data.clones) or 0
-        leaderstats.Best.Value = tonumber(data.best) or 0
-        local flat = data.ghost
-        if type(flat) == 'table' and #flat >= 3 then
-            local frames = {}
-            for index = 1, #flat - 2, 3 do
-                table.insert(frames, {t = flat[index], p = Vector3.new(flat[index + 1], flat[index + 2], 0)})
-            end
-            state.ghost = {duration = frames[#frames].t, frames = frames}
-        end
-    end
-    rebuildClones(player)
-end
-
 local function onPlayerAdded(player)
     local leaderstats = Instance.new('Folder')
     leaderstats.Name = 'leaderstats'
@@ -262,21 +166,13 @@ local function onPlayerAdded(player)
     best.Name = 'Best'
     best.Parent = leaderstats
 
-    local folder = Instance.new('Folder')
-    folder.Name = 'Clones_' .. player.UserId
-    folder.Parent = workspace
-
-    local avatar = Instance.new('Part')
+    local avatar = avatarTemplate:Clone()
     avatar.Name = 'Avatar_' .. player.UserId
-    avatar.Size = Config.AvatarSize
-    avatar.Color = Config.AvatarColor
-    avatar.CanCollide = false
     avatar.Position = Vector3.new(Config.SpawnX, Config.SpawnY, 0)
     avatar.Parent = workspace
     avatar:SetNetworkOwner(player)
 
-    local state = {
-        folder = folder,
+    states[player] = {
         clones = {},
         ghost = nil,
         interval = 0,
@@ -284,17 +180,13 @@ local function onPlayerAdded(player)
         frames = nil,
         startTime = 0,
         lastX = Config.SpawnX,
-        loaded = false,
     }
-    states[player] = state
-    loadPlayer(player, state)
 end
 
 local function onPlayerRemoving(player)
     local state = states[player]
     if state then
-        savePlayer(player)
-        state.folder:Destroy()
+        clearClones(state)
     end
     local avatar = workspace:FindFirstChild('Avatar_' .. player.UserId)
     if avatar then
@@ -308,18 +200,3 @@ Players.PlayerRemoving:Connect(onPlayerRemoving)
 for _, player in ipairs(Players:GetPlayers()) do
     task.spawn(onPlayerAdded, player)
 end
-
-task.spawn(function()
-    while true do
-        task.wait(60)
-        for player in pairs(states) do
-            savePlayer(player)
-        end
-    end
-end)
-
-game:BindToClose(function()
-    for player in pairs(states) do
-        savePlayer(player)
-    end
-end)

@@ -10,6 +10,14 @@
       "$className": "ServerScriptService",
       "$path": "ServerScriptService"
     },
+    "ServerStorage": {
+      "$className": "ServerStorage",
+      "$path": "ServerStorage"
+    },
+    "StarterGui": {
+      "$className": "StarterGui",
+      "$path": "StarterGui"
+    },
     "StarterPlayer": {
       "$className": "StarterPlayer",
       "StarterPlayerScripts": {
@@ -18,7 +26,8 @@
       }
     },
     "Workspace": {
-      "$className": "Workspace"
+      "$className": "Workspace",
+      "$path": "Workspace"
     }
   }
 }

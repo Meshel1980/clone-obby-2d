@@ -1,0 +1,16 @@
+{
+  "Name": "Course",
+  "ClassName": "Folder",
+  "Children": [
+    { "Name": "Platform1", "ClassName": "Part", "Properties": { "Anchored": true, "Size": [20, 2, 10], "CFrame": [0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1], "Color": [0.353, 0.627, 0.353] } },
+    { "Name": "Platform2", "ClassName": "Part", "Properties": { "Anchored": true, "Size": [6, 2, 10], "CFrame": [16, 3, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1], "Color": [0.353, 0.627, 0.353] } },
+    { "Name": "Platform3", "ClassName": "Part", "Properties": { "Anchored": true, "Size": [5, 2, 10], "CFrame": [26, 6, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1], "Color": [0.353, 0.627, 0.353] } },
+    { "Name": "Platform4", "ClassName": "Part", "Properties": { "Anchored": true, "Size": [4, 2, 10], "CFrame": [36, 8, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1], "Color": [0.353, 0.627, 0.353] } },
+    { "Name": "Platform5", "ClassName": "Part", "Properties": { "Anchored": true, "Size": [5, 2, 10], "CFrame": [45, 6, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1], "Color": [0.353, 0.627, 0.353] } },
+    { "Name": "Platform6", "ClassName": "Part", "Properties": { "Anchored": true, "Size": [4, 2, 10], "CFrame": [55, 9, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1], "Color": [0.353, 0.627, 0.353] } },
+    { "Name": "Platform7", "ClassName": "Part", "Properties": { "Anchored": true, "Size": [4, 2, 10], "CFrame": [65, 12, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1], "Color": [0.353, 0.627, 0.353] } },
+    { "Name": "Platform8", "ClassName": "Part", "Properties": { "Anchored": true, "Size": [6, 2, 10], "CFrame": [74, 10, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1], "Color": [0.353, 0.627, 0.353] } },
+    { "Name": "Platform9", "ClassName": "Part", "Properties": { "Anchored": true, "Size": [4, 2, 10], "CFrame": [85, 13, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1], "Color": [0.353, 0.627, 0.353] } },
+    { "Name": "Platform10", "ClassName": "Part", "Properties": { "Anchored": true, "Size": [8, 2, 10], "CFrame": [95, 15, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1], "Color": [0.353, 0.627, 0.353] } }
+  ]
+}

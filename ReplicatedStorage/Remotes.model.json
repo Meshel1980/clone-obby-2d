@@ -1,0 +1,9 @@
+{
+  "Name": "Remotes",
+  "ClassName": "Folder",
+  "Children": [
+    { "Name": "Position", "ClassName": "UnreliableRemoteEvent" },
+    { "Name": "BuyClone", "ClassName": "RemoteEvent" },
+    { "Name": "Reset", "ClassName": "RemoteEvent" }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "Name": "ObbyUI",
+  "ClassName": "ScreenGui",
+  "Properties": { "ResetOnSpawn": false },
+  "Children": [
+    { "Name": "Left", "ClassName": "TextButton", "Properties": { "Text": "<", "TextScaled": true, "TextColor3": [1, 1, 1], "BackgroundColor3": [0.157, 0.157, 0.196], "BackgroundTransparency": 0.2, "Position": [[0.03, 0], [0.72, 0]], "Size": [[0.13, 0], [0.2, 0]] } },
+    { "Name": "Right", "ClassName": "TextButton", "Properties": { "Text": ">", "TextScaled": true, "TextColor3": [1, 1, 1], "BackgroundColor3": [0.157, 0.157, 0.196], "BackgroundTransparency": 0.2, "Position": [[0.18, 0], [0.72, 0]], "Size": [[0.13, 0], [0.2, 0]] } },
+    { "Name": "Jump", "ClassName": "TextButton", "Properties": { "Text": "JUMP", "TextScaled": true, "TextColor3": [1, 1, 1], "BackgroundColor3": [0.157, 0.157, 0.196], "BackgroundTransparency": 0.2, "Position": [[0.82, 0], [0.72, 0]], "Size": [[0.15, 0], [0.2, 0]] } },
+    { "Name": "Buy", "ClassName": "TextButton", "Properties": { "Text": "Buy clone", "TextScaled": true, "TextColor3": [1, 1, 1], "BackgroundColor3": [0.157, 0.157, 0.196], "BackgroundTransparency": 0.2, "Position": [[0.66, 0], [0.12, 0]], "Size": [[0.31, 0], [0.08, 0]] } },
+    { "Name": "Reset", "ClassName": "TextButton", "Properties": { "Text": "Reset", "TextScaled": true, "TextColor3": [1, 1, 1], "BackgroundColor3": [0.157, 0.157, 0.196], "BackgroundTransparency": 0.2, "Position": [[0.03, 0], [0.12, 0]], "Size": [[0.14, 0], [0.08, 0]] } },
+    { "Name": "Hud", "ClassName": "TextLabel", "Properties": { "Text": "", "TextScaled": true, "TextColor3": [1, 1, 1], "BackgroundTransparency": 1, "Position": [[0.2, 0], [0.12, 0]], "Size": [[0.44, 0], [0.08, 0]] } }
+  ]
+}

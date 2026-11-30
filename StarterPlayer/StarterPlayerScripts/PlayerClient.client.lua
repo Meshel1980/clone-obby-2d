@@ -14,6 +14,13 @@ local player = Players.LocalPlayer
 local leaderstats = player:WaitForChild('leaderstats')
 local avatar = workspace:WaitForChild('Avatar_' .. player.UserId)
 local camera = workspace.CurrentCamera
+local gui = player:WaitForChild('PlayerGui'):WaitForChild('ObbyUI')
+local leftButton = gui:WaitForChild('Left')
+local rightButton = gui:WaitForChild('Right')
+local jumpButton = gui:WaitForChild('Jump')
+local buyButton = gui:WaitForChild('Buy')
+local resetButton = gui:WaitForChild('Reset')
+local hud = gui:WaitForChild('Hud')
 
 pcall(function()
     StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.PlayerList, false)
@@ -92,41 +99,6 @@ end)
 UserInputService.InputEnded:Connect(function(input)
     handleKey(input, false)
 end)
-
-local gui = Instance.new('ScreenGui')
-gui.Name = 'ObbyUI'
-gui.ResetOnSpawn = false
-gui.Parent = player:WaitForChild('PlayerGui')
-
-local function makeButton(name, text, buttonPosition, buttonSize)
-    local button = Instance.new('TextButton')
-    button.Name = name
-    button.Text = text
-    button.TextScaled = true
-    button.TextColor3 = Color3.new(1, 1, 1)
-    button.BackgroundColor3 = Color3.fromRGB(40, 40, 50)
-    button.BackgroundTransparency = 0.2
-    button.Position = buttonPosition
-    button.Size = buttonSize
-    button.Parent = gui
-    return button
-end
-
-local leftButton = makeButton('Left', '<', UDim2.new(0.03, 0, 0.72, 0), UDim2.new(0.13, 0, 0.2, 0))
-local rightButton = makeButton('Right', '>', UDim2.new(0.18, 0, 0.72, 0), UDim2.new(0.13, 0, 0.2, 0))
-local jumpButton = makeButton('Jump', 'JUMP', UDim2.new(0.82, 0, 0.72, 0), UDim2.new(0.15, 0, 0.2, 0))
-local buyButton = makeButton('Buy', 'Buy clone', UDim2.new(0.66, 0, 0.12, 0), UDim2.new(0.31, 0, 0.08, 0))
-local resetButton = makeButton('Reset', 'Reset', UDim2.new(0.03, 0, 0.12, 0), UDim2.new(0.14, 0, 0.08, 0))
-
-local hud = Instance.new('TextLabel')
-hud.Name = 'Hud'
-hud.BackgroundTransparency = 1
-hud.TextColor3 = Color3.new(1, 1, 1)
-hud.TextScaled = true
-hud.TextXAlignment = Enum.TextXAlignment.Left
-hud.Position = UDim2.new(0.2, 0, 0.12, 0)
-hud.Size = UDim2.new(0.44, 0, 0.08, 0)
-hud.Parent = gui
 
 leftButton.MouseButton1Down:Connect(function()
     touchLeft = true

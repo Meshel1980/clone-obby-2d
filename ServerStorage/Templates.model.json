@@ -1,0 +1,29 @@
+{
+  "Name": "Templates",
+  "ClassName": "Folder",
+  "Children": [
+    {
+      "Name": "AvatarTemplate",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [2, 3, 2],
+        "CFrame": [-6, 2.5, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1],
+        "Color": [1, 0.667, 0.235],
+        "CanCollide": false
+      }
+    },
+    {
+      "Name": "CloneTemplate",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [2, 3, 2],
+        "CFrame": [-6, 2.5, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1],
+        "Color": [0.588, 0.784, 1],
+        "Transparency": 0.5,
+        "Anchored": true,
+        "CanCollide": false,
+        "CastShadow": false
+      }
+    }
+  ]
+}
