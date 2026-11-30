@@ -1,0 +1,47 @@
+name: Build Roblox Place
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install Rojo
+        shell: bash
+        run: |
+          curl -fsSL https://github.com/rojo-rbx/rojo/releases/download/v7.4.4/rojo-7.4.4-linux-x86_64.zip -o rojo.zip
+          mkdir rojo-bin
+          unzip -q rojo.zip -d rojo-bin
+          chmod +x rojo-bin/rojo
+          echo "$GITHUB_WORKSPACE/rojo-bin" >> "$GITHUB_PATH"
+          rojo-bin/rojo --version
+
+      - name: Build binary RBXL place
+        run: rojo build default.project.json --output CloneObby.rbxl
+
+      - name: Verify binary place signature
+        shell: bash
+        run: |
+          test -s CloneObby.rbxl
+          signature="$(head -c 8 CloneObby.rbxl)"
+          test "$signature" = '<roblox!'
+          file CloneObby.rbxl
+          ls -lh CloneObby.rbxl
+
+      - name: Upload place file
+        uses: actions/upload-artifact@v4
+        with:
+          name: CloneObby-RBXL
+          path: CloneObby.rbxl
+          if-no-files-found: error
+          retention-days: 7
