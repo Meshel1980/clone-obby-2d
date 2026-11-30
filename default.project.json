@@ -1,0 +1,33 @@
+{
+  "name": "CloneObby",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "Config": {
+        "$className": "ModuleScript",
+        "$path": "ReplicatedStorage/Config.lua"
+      }
+    },
+    "ServerScriptService": {
+      "$className": "ServerScriptService",
+      "GameServer": {
+        "$className": "Script",
+        "$path": "ServerScriptService/GameServer.lua"
+      }
+    },
+    "StarterPlayer": {
+      "$className": "StarterPlayer",
+      "StarterPlayerScripts": {
+        "$className": "StarterPlayerScripts",
+        "PlayerClient": {
+          "$className": "LocalScript",
+          "$path": "StarterPlayer/StarterPlayerScripts/PlayerClient.lua"
+        }
+      }
+    },
+    "Workspace": {
+      "$className": "Workspace"
+    }
+  }
+}
