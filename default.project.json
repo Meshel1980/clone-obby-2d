@@ -4,26 +4,17 @@
     "$className": "DataModel",
     "ReplicatedStorage": {
       "$className": "ReplicatedStorage",
-      "Config": {
-        "$className": "ModuleScript",
-        "$path": "ReplicatedStorage/Config.lua"
-      }
+      "$path": "ReplicatedStorage"
     },
     "ServerScriptService": {
       "$className": "ServerScriptService",
-      "GameServer": {
-        "$className": "Script",
-        "$path": "ServerScriptService/GameServer.lua"
-      }
+      "$path": "ServerScriptService"
     },
     "StarterPlayer": {
       "$className": "StarterPlayer",
       "StarterPlayerScripts": {
         "$className": "StarterPlayerScripts",
-        "PlayerClient": {
-          "$className": "LocalScript",
-          "$path": "StarterPlayer/StarterPlayerScripts/PlayerClient.lua"
-        }
+        "$path": "StarterPlayer/StarterPlayerScripts"
       }
     },
     "Workspace": {
